@@ -311,25 +311,38 @@
     animation: rise 0.55s ease forwards;
   }
 
-  /* ---------- Fotos da loja: lado a lado no celular, uma em cada lado no computador ---------- */
-  .photos {
+  /* ---------- Fotos da loja: uma de cada lado da lista de links ---------- */
+  .links-area {
+    position: relative;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: 22px;
+    grid-template-columns: 54px minmax(0, 1fr) 54px;
+    gap: 8px;
   }
+  .links-area .links { grid-column: 2; grid-row: 1; }
+  .photos { display: contents; }
   .photos img {
+    align-self: stretch;
     width: 100%;
-    aspect-ratio: 3 / 4;
+    min-height: 0;
     object-fit: cover;
     display: block;
     border: 1px solid var(--line);
     border-radius: 4px;
+    grid-row: 1;
   }
-  .links-area { position: relative; }
+  .photos img:first-child { grid-column: 1; }
+  .photos img:last-child { grid-column: 3; }
+  .photos img:last-child { object-position: 62% center; }
+  @media (max-width: 899px) {
+    .wrap { padding-left: 12px; padding-right: 12px; }
+    .photos img { height: 0; min-height: 100%; }
+    .links-area .link-btn { padding: 14px 12px; gap: 10px; font-size: 14px; }
+    .links-area .link-arrow { display: none; }
+  }
   @media (min-width: 900px) {
-    .photos { display: block; position: absolute; inset: 0; margin: 0; pointer-events: none; }
-    .photos img { position: absolute; top: 0; height: 100%; width: 190px; aspect-ratio: auto; }
+    .links-area { display: block; }
+    .photos { display: block; position: absolute; inset: 0; pointer-events: none; }
+    .photos img { position: absolute; top: 0; height: 100%; width: 190px; }
     .photos img:first-child { right: calc(100% + 24px); }
     .photos img:last-child { left: calc(100% + 24px); }
   }
