@@ -311,6 +311,29 @@
     animation: rise 0.55s ease forwards;
   }
 
+  /* ---------- Fotos da loja: lado a lado no celular, uma em cada lado no computador ---------- */
+  .photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 22px;
+  }
+  .photos img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  .links-area { position: relative; }
+  @media (min-width: 900px) {
+    .photos { display: block; position: absolute; inset: 0; margin: 0; pointer-events: none; }
+    .photos img { position: absolute; top: 0; height: 100%; width: 190px; aspect-ratio: auto; }
+    .photos img:first-child { right: calc(100% + 24px); }
+    .photos img:last-child { left: calc(100% + 24px); }
+  }
+
   .link-text { flex: 1; min-width: 0; }
   .link-sub {
     display: block;
@@ -413,7 +436,14 @@
     <div class="stitch-label">Redes &amp; Contato</div>
   </div>
 
+  <div class="links-area">
   <div class="links" id="linksContainer"></div>
+
+  <div class="photos">
+    <img src="fotos/loja-1.jpg" alt="Loja Avenida Conceito, com camisetas e bonés" loading="lazy">
+    <img src="fotos/loja-2.jpg" alt="Dentro da loja Avenida Conceito" loading="lazy">
+  </div>
+  </div>
 
   <footer>
     <span>Avenida Conceito · Ituberá, BA</span>
