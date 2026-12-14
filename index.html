@@ -300,6 +300,17 @@
   }
   @keyframes ripple-anim { to { transform: scale(1); opacity: 0; } }
 
+  .link-heading {
+    margin: 10px 2px 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--paper-dim);
+    opacity: 0;
+    animation: rise 0.55s ease forwards;
+  }
+
   .link-text { flex: 1; min-width: 0; }
   .link-sub {
     display: block;
@@ -445,6 +456,22 @@ const CONFIG = {
       label: "RAIK DA MIDIA",
       sub: "@raikdamidia",
       url: "https://www.tiktok.com/@raikdamidia?_r=1&_t=ZS-97mjvwkZB6P"
+    },
+    {
+      type: "heading",
+      label: "Canais do YouTube"
+    },
+    {
+      type: "youtube",
+      label: "RAIK DA MIDIA",
+      sub: "@raikdamidia",
+      url: "https://youtube.com/@raikdamidia?si=Lb8lviOoSQcqQDsL"
+    },
+    {
+      type: "youtube",
+      label: "AVENIDA CONCEITO",
+      sub: "@avenidaconceito",
+      url: "https://youtube.com/@avenidaconceito?si=sQ1BBNilKoADIvOU"
     }
   ]
 };
@@ -476,6 +503,14 @@ if (CONFIG.avatarImage) {
 
 const container = document.getElementById('linksContainer');
 CONFIG.links.forEach((link, i) => {
+  if (link.type === 'heading') {
+    const h = document.createElement('h2');
+    h.className = 'link-heading';
+    h.textContent = link.label;
+    h.style.animationDelay = (0.25 + i * 0.08) + 's';
+    container.appendChild(h);
+    return;
+  }
   const a = document.createElement('a');
   a.href = link.url;
   a.target = "_blank";
